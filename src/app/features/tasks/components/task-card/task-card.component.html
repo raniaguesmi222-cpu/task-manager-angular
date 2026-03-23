@@ -1,0 +1,57 @@
+<!-- task-card.component.html -->
+
+<!-- All 4 data binding types demonstrated -->
+
+<div class="task-card" [class.completed]="task.completed"
+     [appHighlight]="task.priority === 'high' ? 'salmon' : 'lightyellow'">
+
+  <!-- 1. INTERPOLATION - render expressions as text -->
+  <div class="card-header">
+    <h3 class="task-title">{{ task.title }}</h3>
+    <span class="priority-badge"
+          [style.background-color]="getPriorityColor()">
+      {{ task.priority | uppercase }}
+    </span>
+  </div>
+
+  <div class="card-body">
+    <p class="description">{{ task.description }}</p>
+
+    <!-- 2. PROPERTY BINDING - set DOM and component properties -->
+    <p class="due-date">
+      <span class="label">Due:</span>
+      {{ task.dueDate | date:'mediumDate' }}
+    </p>
+
+    <p class="overdue-indicator" *ngIf="task.dueDate < today && !task.completed">
+      ⚠ Overdue!
+    </p>
+
+    <!-- NgStyle binding -->
+    <div class="task-status" [ngStyle]="{
+      'color': task.priority === 'high' ? '#e53935' : '#333',
+      'font-weight': task.completed ? 'normal' : 'bold',
+      'text-decoration': task.completed ? 'line-through' : 'none',
+      'opacity': task.completed ? '0.6' : '1'
+    }">
+      {{ task.completed ? 'Completed' : 'Pending' }}
+    </div>
+
+    <div class="tags" *ngIf="task.tags.length > 0">
+      <span class="tag" *ngFor="let tag of task.tags">{{ tag }}</span>
+    </div>
+
+    <!-- timeAgo pipe usage -->
+    <span class="created-at">{{ task.dueDate | timeAgo }}</span>
+  </div>
+
+  <div class="card-actions">
+    <!-- 3. EVENT BINDING - react to user actions -->
+    <button class="btn btn-complete"
+            (click)="onComplete()"
+            [disabled]="isLoading">
+      {{ task.completed ? 'Undo' : 'Complete' }}
+    </button>
+    <button class="btn btn-delete" (click)="onDelete()">Delete</button>
+  </div>
+</div>

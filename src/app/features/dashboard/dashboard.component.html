@@ -1,0 +1,61 @@
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>📋 Task Dashboard</h1>
+        <p class="subtitle">Overview of your tasks and progress</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ (tasks$ | async)?.length || 0 }}</span>
+                <span class="stat-label">Total Tasks</span>
+            </div>
+        </div>
+
+        <div class="stat-card pending">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ (pendingTasks$ | async)?.length || 0 }}</span>
+                <span class="stat-label">Pending</span>
+            </div>
+        </div>
+
+        <div class="stat-card completed">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ completedCount$ | async }}</span>
+                <span class="stat-label">Completed</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+            <a routerLink="/tasks" class="action-card">
+                <span class="action-icon">📝</span>
+                <span class="action-text">View All Tasks</span>
+            </a>
+            <a routerLink="/tasks/new" class="action-card">
+                <span class="action-icon">➕</span>
+                <span class="action-text">Create New Task</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="recent-tasks" *ngIf="pendingTasks$ | async as pending">
+        <h2>Pending Tasks</h2>
+        <div class="task-preview" *ngFor="let task of pending; trackBy: trackByTaskId">
+            <div class="preview-priority" [style.background-color]="
+        task.priority === 'high' ? '#e53935' :
+        task.priority === 'medium' ? '#ff9800' : '#4caf50'
+      "></div>
+            <div class="preview-info">
+                <span class="preview-title">{{ task.title }}</span>
+                <span class="preview-due">Due: {{ task.dueDate | date:'mediumDate' }}</span>
+            </div>
+            <a [routerLink]="['/tasks', task.id]" class="preview-link">View →</a>
+        </div>
+    </div>
+</div>

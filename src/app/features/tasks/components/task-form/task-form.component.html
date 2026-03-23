@@ -1,0 +1,64 @@
+<!-- task-form.component.html -->
+<div class="task-form-page">
+    <h1>{{ taskForm.dirty ? 'Save Changes' : 'Create Task' }}</h1>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Title field with validation -->
+        <div class="field">
+            <label for="title">Title *</label>
+            <input id="title" formControlName="title" type="text" placeholder="Enter task title">
+            <div class="errors" *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+                <span *ngIf="taskForm.get('title')?.errors?.['required']">Title is required.</span>
+                <span *ngIf="taskForm.get('title')?.errors?.['minlength']">
+                    Minimum {{ taskForm.get('title')?.errors?.['minlength'].requiredLength }} characters.
+                </span>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" formControlName="description" rows="4"
+                placeholder="Describe the task..."></textarea>
+        </div>
+
+        <!-- Priority select -->
+        <div class="field">
+            <label>Priority *</label>
+            <select formControlName="priority">
+                <option *ngFor="let p of priorities" [value]="p">{{ p | titlecase }}</option>
+            </select>
+        </div>
+
+        <!-- Due Date -->
+        <div class="field">
+            <label for="dueDate">Due Date *</label>
+            <input id="dueDate" formControlName="dueDate" type="date">
+            <div class="errors" *ngIf="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched">
+                <span *ngIf="taskForm.get('dueDate')?.errors?.['required']">Due date is required.</span>
+                <span *ngIf="taskForm.get('dueDate')?.errors?.['pastDate']">Date must be in the future.</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Tags with FormArray -->
+        <div class="field" formArrayName="tags">
+            <label>Tags</label>
+            <div *ngFor="let tag of tags.controls; let i = index" class="tag-row">
+                <input [formControlName]="i" placeholder="Tag name">
+                <button type="button" (click)="removeTag(i)" class="btn-tag-remove">×</button>
+            </div>
+            <button type="button" (click)="addTag()" class="btn-add-tag">+ Add Tag</button>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" [disabled]="taskForm.invalid" class="btn-submit">
+                {{ taskForm.dirty ? 'Save Changes' : 'Create Task' }}
+            </button>
+            <button type="button" (click)="taskForm.reset({priority: 'medium'})" class="btn-reset">Reset</button>
+        </div>
+
+        <!-- Debug: show form state -->
+        <!-- <pre>{{ taskForm.value | json }}</pre> -->
+    </form>
+</div>

@@ -1,0 +1,64 @@
+<div class="task-detail" *ngIf="task; else notFound">
+    <div class="detail-header">
+        <button class="btn-back" (click)="goBack()">← Back to Tasks</button>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-top">
+            <h1>{{ task.title }}</h1>
+            <span class="priority-badge" [style.background-color]="
+              task.priority === 'high' ? '#e53935' :
+              task.priority === 'medium' ? '#ff9800' : '#4caf50'
+            ">
+                {{ task.priority | uppercase }}
+            </span>
+        </div>
+
+        <div class="detail-body">
+            <div class="detail-row">
+                <span class="detail-label">Description</span>
+                <p class="detail-value">{{ task.description }}</p>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Due Date</span>
+                <p class="detail-value">{{ task.dueDate | date:'fullDate' }}</p>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Status</span>
+                <p class="detail-value" [class.completed]="task.completed">
+                    {{ task.completed ? '✅ Completed' : '⏳ Pending' }}
+                </p>
+            </div>
+
+            <div class="detail-row" *ngIf="task.tags.length > 0">
+                <span class="detail-label">Tags</span>
+                <div class="tags">
+                    <span class="tag" *ngFor="let tag of task.tags">{{ tag }}</span>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Created</span>
+                <span class="detail-value time-ago">{{ task.dueDate | timeAgo }}</span>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+            <button class="btn btn-toggle" (click)="toggleComplete()">
+                {{ task.completed ? 'Mark as Pending' : 'Mark as Complete' }}
+            </button>
+            <a [routerLink]="['/tasks', task.id, 'edit']" class="btn btn-edit">Edit Task</a>
+            <button class="btn btn-delete" (click)="deleteTask()">Delete Task</button>
+        </div>
+    </div>
+</div>
+
+<ng-template #notFound>
+    <div class="not-found">
+        <h2>Task Not Found</h2>
+        <p>The task you're looking for doesn't exist.</p>
+        <a routerLink="/tasks">Back to Task List</a>
+    </div>
+</ng-template>

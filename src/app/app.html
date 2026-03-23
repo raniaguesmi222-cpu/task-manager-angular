@@ -1,0 +1,25 @@
+<!-- app.html -->
+<nav class="sidebar">
+  <!-- routerLink: navigate without page reload -->
+  <div class="nav-brand">
+    <span class="brand-icon">📋</span>
+    <span class="brand-text">Task Manager</span>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      📊 Dashboard
+    </a>
+    <a routerLink="/tasks" routerLinkActive="active">
+      📝 Tasks
+    </a>
+    <a routerLink="/tasks/new" routerLinkActive="active">
+      ➕ New Task
+    </a>
+  </div>
+</nav>
+
+<!-- Router outlet: where components are rendered -->
+<main>
+  <router-outlet></router-outlet>
+</main>

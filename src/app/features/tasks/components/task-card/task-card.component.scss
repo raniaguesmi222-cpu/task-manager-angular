@@ -1,0 +1,149 @@
+.task-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  margin-bottom: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-left: 4px solid transparent;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  &.completed {
+    opacity: 0.7;
+    border-left-color: #4caf50;
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+
+  .task-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 0;
+  }
+
+  .priority-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.card-body {
+  .description {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .due-date {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 4px;
+
+    .label {
+      font-weight: 600;
+      color: #555;
+    }
+  }
+
+  .overdue-indicator {
+    color: #e53935;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .task-status {
+    font-size: 0.85rem;
+    margin: 8px 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+
+    .tag {
+      background: #e8eaf6;
+      color: #3949ab;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+  }
+
+  .created-at {
+    font-size: 0.75rem;
+    color: #aaa;
+    font-style: italic;
+  }
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-complete {
+    background: #e8f5e9;
+    color: #2e7d32;
+
+    &:hover {
+      background: #c8e6c9;
+    }
+  }
+
+  .btn-delete {
+    background: #ffebee;
+    color: #c62828;
+
+    &:hover {
+      background: #ffcdd2;
+    }
+  }
+}
+
+// Priority-specific left border colors
+:host-context(.priority-high) .task-card,
+.task-card {
+  &[class*="high"] {
+    border-left-color: #e53935;
+  }
+}

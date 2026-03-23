@@ -1,0 +1,23 @@
+<div class="task-list-page">
+    <div class="list-header">
+        <h1>📝 All Tasks</h1>
+        <div class="header-actions">
+            <!-- 4. TWO-WAY BINDING - form input sync -->
+            <input type="text" [(ngModel)]="searchTerm" placeholder="🔍 Search tasks..." class="search-input">
+            <a routerLink="/tasks/new" class="btn-create">+ New Task</a>
+        </div>
+    </div>
+
+    <div class="tasks-container" *ngIf="tasks$ | async as tasks">
+        <div *ngFor="let task of tasks; trackBy: trackByTaskId"
+            [class.filtered]="searchTerm && !task.title.toLowerCase().includes(searchTerm.toLowerCase())">
+            <app-task-card [task]="task" (statusChanged)="handleComplete($event)" (taskDeleted)="handleDelete($event)">
+            </app-task-card>
+        </div>
+
+        <div class="empty-state" *ngIf="tasks.length === 0">
+            <p>No tasks found</p>
+            <a routerLink="/tasks/new">Create your first task</a>
+        </div>
+    </div>
+</div>
